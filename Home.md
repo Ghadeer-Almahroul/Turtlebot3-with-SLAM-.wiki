@@ -1,65 +1,34 @@
-### **PC Setup**
+### Gazebo Simulation
 
-**1- Download and Install Ubuntu on PC**
+**1- Install Simulation Package**
 
-**2- Install ROS 1 on Remote PC**
+`$ cd ~/catkin_ws/src/`
 
-Open the terminal and enter below commands one at a time.
+`$ git clone -b melodic-devel https://github.com/ROBOTIS-GIT/turtlebot3_simulations.git`
 
-`$ sudo apt update`
+`$ cd ~/catkin_ws && catkin_make`
 
-`$ sudo apt upgrade`
+**2- Launch Simulation World**
 
-`$ wget https://raw.githubusercontent.com/ROBOTIS-GIT/robotis_tools/master/install_ros_melodic.sh`
+* Empty World
 
-`$ chmod 755 ./install_ros_melodic.sh` 
+`$ export TURTLEBOT3_MODEL=burger`
 
-`$ bash ./install_ros_melodic.sh`
+`$ roslaunch turtlebot3_gazebo turtlebot3_empty_world.launch`
 
-**3- Install Dependent ROS 1 Packages**
+* TurtleBot3 World
 
-`$ sudo apt-get install ros-melodic-joy ros-melodic-teleop-twist-joy \`
-  `ros-melodic-teleop-twist-keyboard ros-melodic-laser-proc \`
-  `ros-melodic-rgbd-launch ros-melodic-depthimage-to-laserscan \`
-  `ros-melodic-rosserial-arduino ros-melodic-rosserial-python \`
-  `ros-melodic-rosserial-server ros-melodic-rosserial-client \`
-  `ros-melodic-rosserial-msgs ros-melodic-amcl ros-melodic-map-server \`
-  `ros-melodic-move-base ros-melodic-urdf ros-melodic-xacro \`
-  `ros-melodic-compressed-image-transport ros-melodic-rqt* \`
-  `ros-melodic-gmapping ros-melodic-navigation ros-melodic-interactive-markers`
+`$ export TURTLEBOT3_MODEL=waffle`
 
-**4- Install TurtleBot3 Packages**
+`$ roslaunch turtlebot3_gazebo turtlebot3_world.launch`
 
-`$ sudo apt-get install ros-melodic-dynamixel-sdk`
+* TurtleBot3 House
 
-`$ sudo apt-get install ros-melodic-turtlebot3-msgs`
+`$ export TURTLEBOT3_MODEL=waffle_pi`
 
-`$ sudo apt-get install ros-melodic-turtlebot3`
+`$ roslaunch turtlebot3_gazebo turtlebot3_house.launch`
 
 
-**5- Set TurtleBot3 Model Name**
+**3- Operate TurtleBot3**
 
-In case of TurtleBot3 Burger
-
-`$ echo "export TURTLEBOT3_MODEL=burger" >> ~/.bashrc`
-
-In case of TurtleBot3 Waffle Pi
-
-`$ echo "export TURTLEBOT3_MODEL=waffle_pi" >> ~/.bashrc`
-
-
-**6- Network Configuration**
-
-* Connect PC to a WiFi device and find the assigned IP address with the command below.
-
-`$ ifconfig`
-
-* Open the file and update the ROS IP settings with the command below.
-
-`$ nano ~/.bashrc`
-
-* Press Ctrl+END or Alt+/ to move the cursor to the end of line. Modify the address of localhost in the ROS_MASTER_URI and ROS_HOSTNAME with the IP address acquired from the above terminal window.
-
-* Source the bashrc with below command
-
-`$ source ~/.bashrc`
+`$ roslaunch turtlebot3_teleop turtlebot3_teleop_key.launch`
